@@ -47,12 +47,13 @@ router.post(
 router.put(
   "/:id",
   asyncHandler(async (req, res) => {
-    const unit = await Unit.findByIdAndUpdate(req.params.id, req.body, {
-      new: true,
-      runValidators: true
-    }).populate("siteId");
-
+    const unit = await Unit.findById(req.params.id);
     if (!unit) return res.status(404).json({ message: "Unit not found" });
+
+    // save() runs the hook that recalculates baselineCADR; findByIdAndUpdate skips it.
+    unit.set(req.body);
+    await unit.save();
+    await unit.populate("siteId");
     return res.json(serializeUnit(unit, await latestReadingFor(unit._id)));
   })
 );
