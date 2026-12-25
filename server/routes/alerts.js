@@ -24,7 +24,7 @@ router.patch(
     const alert = await Alert.findByIdAndUpdate(
       req.params.id,
       { resolved: true, resolvedAt: new Date() },
-      { new: true }
+      { returnDocument: "after" }
     );
 
     if (!alert) return res.status(404).json({ message: "Alert not found" });

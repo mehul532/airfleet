@@ -30,6 +30,15 @@ try {
   assert.equal(typeof status.body.powerState, "boolean");
   assert.equal(typeof status.body.filterLifePercent, "number");
 
+  // Each update has to answer with the changed record, not the one it replaced.
+  const site = await request(app)
+    .put(`/api/sites/${sites.body[0]._id}`)
+    .send({ name: "Renamed site" })
+    .expect(200);
+  assert.equal(site.body.name, "Renamed site");
+  const unit = await request(app).put(`/api/units/${unitId}`).send({ fanCFM: 840 }).expect(200);
+  assert.equal(unit.body.baselineCADR, 16.64);
+
   const fastForward = await request(app)
     .post("/api/simulator/fast-forward")
     .send({ days: 30 })
@@ -38,6 +47,9 @@ try {
 
   const alerts = await request(app).get("/api/alerts").expect(200);
   assert.ok(alerts.body.length > 0);
+
+  const resolved = await request(app).patch(`/api/alerts/${alerts.body[0]._id}/resolve`).expect(200);
+  assert.equal(resolved.body.resolved, true);
 
   await request(app).post(`/api/units/${alerts.body[0].unitId._id}/reset-filter`).expect(200);
 

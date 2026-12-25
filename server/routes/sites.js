@@ -36,7 +36,7 @@ router.put(
   "/:id",
   asyncHandler(async (req, res) => {
     const site = await Site.findByIdAndUpdate(req.params.id, req.body, {
-      new: true,
+      returnDocument: "after",
       runValidators: true
     });
     if (!site) return res.status(404).json({ message: "Site not found" });
