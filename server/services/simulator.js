@@ -123,7 +123,8 @@ export async function simulateUnitTick(unit, site, options = {}) {
 }
 
 export async function runSimulatorTick(options = {}) {
-  const units = await Unit.find({ status: "active" }).populate("siteId");
+  // Units with a used-up filter stay in the loop: their sensor and fan still work.
+  const units = await Unit.find().populate("siteId");
 
   // One reading per site and tick. Each call moves the smoke cycle on, so asking once per room would scramble it.
   const pm25BySite = new Map();

@@ -50,3 +50,15 @@ test("power flips on the third tick over the threshold, not before", async () =>
 
   assert.deepEqual(states, [false, false, false, false, false, true, true, true, false]);
 });
+
+test("a unit whose filter is due keeps reporting and raises one alert", async () => {
+  const alerts = [];
+  const unit = room({ powerState: true, cumulativeParticulateLoad: 4995 });
+  useFleet([unit]);
+  Alert.create = async (alert) => alerts.push(alert);
+
+  await runSimulatorTick({ pm25: 80 });
+  assert.equal(unit.status, "needs_replacement");
+  assert.equal((await runSimulatorTick({ pm25: 80 })).length, 1);
+  assert.equal(alerts.length, 1);
+});
