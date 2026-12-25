@@ -20,7 +20,8 @@ Install dependencies:
 npm run install:all
 ```
 
-Start MongoDB locally, then copy the server environment file if needed:
+Start MongoDB locally, then copy the server environment file. The API does not
+start without it:
 
 ```bash
 cp server/.env.example server/.env
