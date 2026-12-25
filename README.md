@@ -59,6 +59,12 @@ Verify the API end to end against in-memory MongoDB:
 npm --prefix server run verify:api
 ```
 
+Run the unit tests, which need no database:
+
+```bash
+npm --prefix server test
+```
+
 ## Demo Data
 
 On server start, the database is seeded if empty with:
@@ -106,3 +112,8 @@ fanCFM * 0.0283 * 0.7
 
 It should be treated as a demo assumption, not a real engineering
 specification for procurement or health-safety decisions.
+
+The filter capacity and load rate are demo values too. On the Delhi profile a
+filter is used up in about an hour of live running, and a fast-forward of one
+day already uses up every running filter. They show the replacement workflow,
+not a real filter life.
