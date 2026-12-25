@@ -31,6 +31,7 @@ The default `server/.env` values are:
 
 ```bash
 MONGO_URI=mongodb://127.0.0.1:27017/airfleet
+HOST=127.0.0.1
 PORT=4000
 CLIENT_ORIGIN=http://localhost:5173
 SIMULATOR_ENABLED=true
@@ -44,7 +45,9 @@ npm run dev
 ```
 
 Open the client at `http://localhost:5173`. The API runs at
-`http://localhost:4000/api`.
+`http://localhost:4000/api`. It has no sign-in: anyone who can reach it can
+delete sites. That is why it listens on this computer only, until you change
+`HOST`.
 
 If MongoDB is not installed locally, run the API with an in-memory MongoDB
 instance for demo/testing:
