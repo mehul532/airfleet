@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "nodemon index.js",
     "dev:memory": "node scripts/dev-memory.js",
+    "test": "node --test",
     "verify:api": "node scripts/verify-api.js",
     "start": "node index.js",
     "seed": "node seed.js"
