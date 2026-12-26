@@ -10,6 +10,8 @@ dotenv.config();
 export async function startServer(options = {}) {
   const mongoUri = options.mongoUri ?? process.env.MONGO_URI;
   const port = Number(options.port ?? process.env.PORT) || 4000;
+  // There is no sign-in, so by default only this computer can reach the API.
+  const host = process.env.HOST || "127.0.0.1";
   const simulatorIntervalMs =
     Number(options.simulatorIntervalMs ?? process.env.SIMULATOR_INTERVAL_MS) || 10000;
   const simulatorEnabled = options.simulatorEnabled ?? process.env.SIMULATOR_ENABLED !== "false";
@@ -26,8 +28,8 @@ export async function startServer(options = {}) {
   const simulatorTimer = simulatorEnabled ? startSimulator(simulatorIntervalMs) : null;
   const app = createApp();
 
-  const server = app.listen(port, () => {
-    console.log(`AirFleet API listening on http://localhost:${port}`);
+  const server = app.listen(port, host, () => {
+    console.log(`AirFleet API listening on http://${host}:${port}`);
   });
 
   return { app, server, simulatorTimer };

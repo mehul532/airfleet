@@ -28,11 +28,10 @@ const unitSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-unitSchema.pre("validate", function computeBaselineCADR(next) {
+unitSchema.pre("validate", function computeBaselineCADR() {
   if (this.isModified("fanCFM") || this.baselineCADR === 0) {
     this.baselineCADR = Number((this.fanCFM * 0.0283 * 0.7).toFixed(2));
   }
-  next();
 });
 
 export default mongoose.model("Unit", unitSchema);
